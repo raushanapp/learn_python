@@ -36,3 +36,78 @@ counter = 0
 for item in my_list:
     counter = counter + item
 print(counter)
+
+# Exercise !
+
+picture = [
+    [0, 0, 0, 1, 0, 0, 0],
+    [0, 0, 1, 1, 1, 0, 0],
+    [0, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 1],
+    [0, 0, 0, 1, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0],
+]
+
+#  iterate over
+for item in picture:
+    for index in range(len(item)):
+        if item[index] == 1:
+            print("*")
+        else:
+            print(" ")
+
+# put_picture = []
+#
+# for i, item in enumerate(picture):
+#     for j, items in enumerate(item):
+#         if items == 1:
+#             put_picture.append("*")
+#         else:
+#             put_picture.append("!")
+#
+#     print('')
+# print(put_picture)
+# clean 
+# Readability 
+# predicatability
+# Consistency
+# DRY - Don't Repeat Yourself
+
+for row in picture:
+    for pixel in row:
+        if pixel == 1:
+            print("*", end="")
+        else:
+            print(" ", end="")
+
+    print('') # need  a new line after each row
+    
+
+# clean code principles applied
+
+fill="*"
+empty=""
+
+for row in picture:
+    for pixel in row:
+        if (pixel):
+            print(fill, end="")
+        else:
+            print(empty, end="")
+
+    print('') # need  a new line after each row
+
+
+# Check for duplicate in list
+some_list =[ 'a', 'b', 'c', 'a',"m","b",'n','n']
+dublicate =[]
+
+for value in some_list:
+    if some_list.count(value) > 1 :
+        if value not in dublicate:
+            dublicate.append(value)
+
+# dublicate = list(set(dublicate))
+print(dublicate)
+
+    
