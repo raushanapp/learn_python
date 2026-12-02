@@ -109,5 +109,16 @@ for value in some_list:
 
 # dublicate = list(set(dublicate))
 print(dublicate)
+# Check Drive Age 
 
-    
+def check_driver_age(age=18):
+    if int(age) <18:
+      return  print("You are too young to drive")
+    elif int(age) == 18:
+       return   print("Congratulations on your first year of driving. Enjoy the ride!")
+    elif int(age) > 18:
+       return print("Powering On. Enjoy the ride!")
+
+check_driver_age(17)
+check_driver_age(18)
+check_driver_age(20)
