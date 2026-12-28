@@ -56,10 +56,10 @@ When a function is defined inside another function, the inner function can acces
 ```python
 def outer():
     x = 10  # Enclosing scope variable
-    
+
     def inner():
         print(x)  # Can access x from outer function
-    
+
     inner()
 
 outer()  # Output: 10
@@ -112,11 +112,11 @@ x = "global"
 
 def outer():
     x = "enclosing"
-    
+
     def inner():
         x = "local"
         print(x)  # Step 1: Finds 'x' in Local scope
-    
+
     inner()
     print(x)  # Step 2: Finds 'x' in Enclosing scope
 
@@ -125,6 +125,7 @@ print(x)  # Step 3: Finds 'x' in Global scope
 ```
 
 Output:
+
 ```
 local
 enclosing
@@ -170,11 +171,11 @@ Use the `nonlocal` keyword to modify a variable in an enclosing (outer) function
 ```python
 def outer():
     x = 10
-    
+
     def inner():
         nonlocal x  # Declare that we're using the enclosing variable
         x += 5
-    
+
     inner()
     print(x)  # Output: 15
 
@@ -188,15 +189,15 @@ x = "global"
 
 def outer():
     x = "enclosing"
-    
+
     def inner_global():
         global x  # Refers to the global x
         x = "changed global"
-    
+
     def inner_nonlocal():
         nonlocal x  # Refers to the enclosing x
         x = "changed enclosing"
-    
+
     inner_nonlocal()
     print(x)  # Output: changed enclosing
     inner_global()
@@ -282,12 +283,12 @@ print(total)  # Output: 60
 
 ## Summary Table
 
-| Scope Type | Location | Accessible From | How to Modify |
-|-----------|----------|-----------------|---------------|
-| Local | Inside function | Only within that function | Directly |
-| Enclosing | Outer function | Nested functions only | Use `nonlocal` |
-| Global | Module level | Anywhere in module | Use `global` |
-| Built-in | Python built-ins | Everywhere (read-only) | Cannot modify directly |
+| Scope Type | Location         | Accessible From           | How to Modify          |
+| ---------- | ---------------- | ------------------------- | ---------------------- |
+| Local      | Inside function  | Only within that function | Directly               |
+| Enclosing  | Outer function   | Nested functions only     | Use `nonlocal`         |
+| Global     | Module level     | Anywhere in module        | Use `global`           |
+| Built-in   | Python built-ins | Everywhere (read-only)    | Cannot modify directly |
 
 ---
 

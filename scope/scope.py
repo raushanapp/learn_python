@@ -4,25 +4,20 @@ SCOPE IN PYTHON
 Scope determines which parts of your code can access a variable.
 Python uses the LEGB rule: Local → Enclosing → Global → Built-in
 """
-
 # ============================================================================
 # 1. GLOBAL SCOPE
 # ============================================================================
 print("=" * 70)
 print("1. GLOBAL SCOPE - Variables defined at module level")
 print("=" * 70)
-
 total = 100  # Global variable - accessible anywhere in the module
-
 
 def access_global():
     """This function can access global variables"""
     print(f"Accessing global total: {total}")
 
-
 access_global()
 print(f"Global total: {total}\n")
-
 
 # ============================================================================
 # 2. LOCAL SCOPE
@@ -49,14 +44,11 @@ print()
 print("=" * 70)
 print("3. LOCAL vs GLOBAL - Variable shadowing")
 print("=" * 70)
-
 x = "global value"
-
 
 def shadowing():
     x = "local value"  # This creates a new local variable, doesn't change global
     print(f"Inside function: x = {x}")
-
 
 print(f"Before function: x = {x}")
 shadowing()
@@ -70,14 +62,11 @@ print()
 print("=" * 70)
 print("4. USING global KEYWORD - Modify global variables")
 print("=" * 70)
-
 counter = 0
-
 
 def increment():
     global counter  # Tell Python we want to modify the global variable
     counter += 1
-
 
 print(f"Initial counter: {counter}")
 increment()
@@ -97,10 +86,8 @@ print("=" * 70)
 
 def outer():
     message = "Hello"  # Enclosing scope variable
-
     def inner():
         print(f"Inner function accessing: {message}")
-
     inner()
 
 
