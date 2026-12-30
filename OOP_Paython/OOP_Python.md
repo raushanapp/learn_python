@@ -230,3 +230,206 @@ This keeps every instance initialized, even for ages 18 and below.
 - **Methods** are functions that belong to a class and usually operate on an instance.
 - Use dot notation to call methods and access attributes.
 - In `PlayerCharacters`, `membership` is a class attribute, while `name` and `age` are intended to be instance attributes.
+
+## 9. Decorators Used for Class Methods
+
+Python decorators change or describe how a method is called. The OOP file uses `@classmethod` and `@staticmethod`.
+
+```python
+class ExampleDecoratorClass:
+    def __init__(self, age, value):
+        self.age = age
+        self.value = value
+```
+
+This class has two instance attributes:
+
+- `age`
+- `value`
+
+An instance method receives `self`, but decorators can change the first received argument.
+
+## 10. `@classmethod`
+
+A `@classmethod` method receives the class as its first parameter. The parameter is commonly named `cls`.
+
+```python
+@classmethod
+def adding_things(cls, num1, num2):
+    return num1 + num2
+```
+
+Call it using the class name:
+
+```python
+addthings = ExampleDecoratorClass.adding_things(5, 10)
+print(addthings)  # 15
+```
+
+The class, not an instance, is passed automatically to `adding_things`.
+
+The method name `adding_things` says that it performs a calculation, but it is a class method. `cls` is not used in this method because the result does not depend on class or instance data.
+
+### Creating an Instance in a Class Method
+
+`cls` can be used to create a new instance of the class:
+
+```python
+@classmethod
+def instance_value(cls, num1, num2):
+    return cls("Age :", num1 + num2)
+```
+
+Call it like this:
+
+```python
+instance_val = ExampleDecoratorClass.instance_value(15, 10)
+print(instance_val.value)  # 25
+```
+
+The `cls(...)` call creates an `ExampleDecoratorClass` instance with:
+
+- `age = "Age :"`
+- `value = 15 + 10`, which is `25`
+
+Using `cls(...)` instead of `ExampleDecoratorClass(...)` allows the method to work correctly with subclasses as well.
+
+## 11. `@staticmethod`
+
+A `@staticmethod` does not receive `self` or `cls` automatically.
+
+```python
+@staticmethod
+def multiply_things(num1, num2):
+    return num1 * num2
+```
+
+It is useful when the method does not need class or instance attributes:
+
+```python
+multiplied = ExampleDecoratorClass.multiply_things(5, 10)
+print(multiplied)  # 50
+```
+
+It can also be called through an instance, but it does not receive that instance automatically.
+
+## 12. Comparing Instance, Class, and Static Methods
+
+| Method type | Decorator | First parameter | Used for |
+|---|---|---|---|
+| Instance method | None | `self` | Accessing or changing one instance |
+| Class method | `@classmethod` | `cls` | Working with the class or creating instances |
+| Static method | `@staticmethod` | No automatic object parameter | Independent utility operations |
+
+```python
+class NameOfClass:
+    class_attribute = "value"
+
+    def __init__(self, param1, param2):
+        self.param1 = param1
+        self.param2 = param2
+
+    def method(self):
+        return self.param1 + self.param2
+
+    @classmethod
+    def cls_method(cls, param1, param2):
+        return cls(param1, param2)
+
+    @staticmethod
+    def static_method(param1, param2):
+        return param1 + param2
+```
+
+### Instance method
+
+```python
+def method(self):
+    return self.param1 + self.param2
+```
+
+An instance method works with `self.param1` and `self.param2`.
+
+### Class method
+
+```python
+@classmethod
+def cls_method(cls, param1, param2):
+    return cls(param1, param2)
+```
+
+This class method creates an instance using `cls`.
+
+### Static method
+
+```python
+@staticmethod
+def static_method(param1, param2):
+    return param1 + param2
+```
+
+This static method only performs the addition and does not need either `self` or `cls`.
+
+## 13. Returning `self`
+
+The `character` class shows another instance method pattern:
+
+```python
+class character:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def greet(self):
+        print(
+            f"Hello, my name is {self.name} "
+            f"and I am {self.age} years old."
+        )
+
+    def run(self):
+        return self
+```
+
+Creating an instance:
+
+```python
+character1 = character("Charlie", 20)
+```
+
+Calling `run()`:
+
+```python
+print(character1.run())
+```
+
+returns the same object:
+
+```python
+character1.run() is character1  # True
+```
+
+The default `print()` representation will show an object such as:
+
+```text
+<__main__.character object at 0x...>
+```
+
+The exact memory address changes when the program runs.
+
+Returning `self` is useful when a method wants to return the current object. It is also the foundation of **method chaining**, where several methods can be called in sequence:
+
+```python
+character1.run().greet()
+```
+
+In this example, `run()` returns `character1`, and `greet()` is then called on the same object.
+
+## 14. Summary of the Decorator and `self` Concepts
+
+- `@classmethod` defines a method that receives `cls`.
+- A class method can use `cls` to create an instance or access class data.
+- `@staticmethod` defines an independent utility method that receives no `cls` or `self`.
+- Static methods are useful when neither class nor instance data is needed.
+- An instance method receives `self` and operates on one object.
+- Returning `self` returns the current instance.
+- `cls(...)` creates an instance from a class method and is more subclass-friendly than hardcoding the class name.

@@ -60,3 +60,66 @@ player2.run("the gym")
 # print(player2)
 
 # Methods and Attributes
+
+#  decorators
+class ExampleDecoratorClass:
+    def __init__(self,age,value):
+        self.age = age
+        self.value = value
+
+    @classmethod
+    def adding_things(cls,num1,num2):
+        return num1 + num2
+    # do care about class attributes
+    @classmethod
+    def instance_value(cls,num1,num2):
+        return cls("Age :",num1 + num2)
+    # when we don't need to access the class or instance attributes, we can use a static method
+    @staticmethod
+    def multiply_things(num1,num2):
+        return num1 * num2
+
+addthings= ExampleDecoratorClass.adding_things(5, 10)
+print(addthings)
+
+instance_val = ExampleDecoratorClass.instance_value(15, 10)
+print(instance_val.value)
+
+multiplied = ExampleDecoratorClass.multiply_things(5, 10)
+print(multiplied)
+
+class NameOfClass():
+    class_attribute = "value"
+    def __init__(self,param1,param2):
+        self.param1 = param1
+        self.param2 = param2
+    
+    def method(self):
+        # code for the method
+        return self.param1 + self.param2
+    
+    @classmethod
+    def cls_method(cls,param1,param2):
+        # code for the class method
+        return cls(param1,param2)
+    
+    
+    @staticmethod
+    def static_method(param1,param2):
+        # code for the static method
+        return param1 + param2
+    
+class character:
+    def __init__(self,name,age):
+        self.name = name
+        self.age = age
+
+    def greet(self):
+        print(f"Hello, my name is {self.name} and I am {self.age} years old.")
+    
+    def run(self):
+        return self
+    
+character1 = character("Charlie", 20)
+# character1.greet()
+print(character1.run())
