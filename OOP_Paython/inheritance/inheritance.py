@@ -18,14 +18,28 @@ class Wizard(User):
         print(f'{self.name} attacks with {self.power}')
 
 class Archer(User):
-
     def __init__(self,name,arrows,email):
         super().__init__(email=email)
         self.name = name
         self.arrows = arrows
     def attack(self):
         print(f'{self.name} attacks with {self.arrows} arrows')
+    def run(self):
+        print(f'{self.name} is running')
 
+class HybridBorg(Wizard,Archer):
+    
+    def __init__(self,name,power,arrows,email):
+        Wizard.__init__(self,name=name,power=power,email=email)
+        Archer.__init__(self,name=name,arrows=arrows,email=email)
+    
+
+hb1=HybridBorg("Hybrid", 40, 20, "hybrid@example.com")
+print(hb1.name)
+print(hb1.power)
+print(hb1.arrows)
+hb1.attack()
+hb1.run()
 
 wizard1 = Wizard("Merlin",50,"merlin@example.com")
 archer1 = Archer("Robin",30,"robin@example.com")
