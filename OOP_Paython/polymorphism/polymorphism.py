@@ -16,7 +16,7 @@ class Wizard(User):
         User.attack(self)
         print(f'{self.name} attacks with {self.power}')
 
-class Archer():
+class Archer(User):
     def __init__(self,name,arrows):
         self.name = name
         self.arrows = arrows
