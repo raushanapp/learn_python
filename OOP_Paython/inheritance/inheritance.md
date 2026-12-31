@@ -15,12 +15,16 @@ Inheritance:
 
 ```python
 class User:
+    def __init__(self, email):
+        self.email = email
+
     def sign_in(self):
         print("User signed in")
 
 
 class Wizard(User):
-    def __init__(self, name, power):
+    def __init__(self, name, power, email):
+        User.__init__(self, email=email)
         self.name = name
         self.power = power
 
@@ -29,7 +33,8 @@ class Wizard(User):
 
 
 class Archer(User):
-    def __init__(self, name, arrows):
+    def __init__(self, name, arrows, email):
+        super().__init__(email=email)
         self.name = name
         self.arrows = arrows
 
@@ -42,8 +47,8 @@ class Archer(User):
 Creating objects:
 
 ```python
-wizard1 = Wizard("Merlin", 50)
-archer1 = Archer("Robin", 30)
+wizard1 = Wizard("Merlin", 50, "merlin@example.com")
+archer1 = Archer("Robin", 30, "robin@example.com")
 ```
 
 The objects can use their own `attack()` methods:
@@ -101,32 +106,6 @@ class Wizard(User):
 
 The child class inherits public and protected attributes and methods from the parent.
 
-## `isinstance()` Function
-
-`isinstance(object, class)` checks whether an object is an instance of a class or an inherited child of that class.
-
-```python
-print(isinstance(wizard1, User))
-print(isinstance(archer1, User))
-print(isinstance(wizard1, Wizard))
-print(isinstance(archer1, Archer))
-```
-
-Output:
-
-```text
-True
-True
-True
-True
-```
-
-This is true because:
-
-- `wizard1` is a `Wizard`, and `Wizard` is a `User`
-- `archer1` is an `Archer`, and `Archer` is a `User`
-- each object is directly an instance of its own class
-
 ## Overriding Methods
 
 Both child classes define their own `attack()` method:
@@ -148,42 +127,109 @@ In this example, `User` has no `attack()` method, but the child classes still pr
 
 ## Constructors in Inherited Classes
 
-Each child class defines its own `__init__` method:
+The `User` class now defines shared initialization:
 
 ```python
-def __init__(self, name, power):
+class User:
+    def __init__(self, email):
+        self.email = email
+```
+
+Each child class defines its own `__init__` method, and also initializes the inherited `email` attribute.
+
+The wizard uses the parent class name directly:
+
+```python
+def __init__(self, name, power, email):
+    User.__init__(self, email=email)
     self.name = name
     self.power = power
 ```
 
-and:
+The archer uses `super()`:
 
 ```python
-def __init__(self, name, arrows):
+def __init__(self, name, arrows, email):
+    super().__init__(email=email)
     self.name = name
     self.arrows = arrows
 ```
 
-The parent `User` class does not currently define `__init__`, so there is no need to call `super().__init__()`.
-
-If `User` later receives common initialization, a child constructor can call the parent constructor with `super()`:
+Calling the parent constructor initializes `email`:
 
 ```python
-class User:
-    def __init__(self, name):
-        self.name = name
-
-    def sign_in(self):
-        print("User signed in")
-
-
-class Wizard(User):
-    def __init__(self, name, power):
-        super().__init__(name)
-        self.power = power
+print(wizard1.email)  # merlin@example.com
+print(archer1.email)  # robin@example.com
 ```
 
-`super()` calls methods from the parent class.
+Both approaches call the `User` constructor:
+
+```python
+User.__init__(self, email=email)
+super().__init__(email=email)
+```
+
+`super()` is usually preferred because it works with the current class hierarchy and remains easier to maintain.
+
+## Introspection
+
+**Introspection** means examining a running object or class to discover its type and available attributes and methods.
+
+Python provides functions and attributes for this purpose.
+
+### Check the exact type
+
+```python
+print(type(wizard1))
+print(type(archer1))
+```
+
+The result shows the runtime class of each object:
+
+```text
+<class '__main__.Wizard'>
+<class '__main__.Archer'>
+```
+
+### Inspect available names
+
+```python
+print(dir(wizard1))
+print(dir(archer1))
+```
+
+`dir()` returns a list of names available on an object, including:
+
+- inherited methods such as `sign_in()`
+- its own methods such as `attack()`
+- attributes such as `name`, `power`, `arrows`, and `email`
+- built-in Python attributes and methods
+
+Introspection is useful for debugging and exploring unfamiliar objects.
+
+## Checking Object Types
+
+`isinstance(object, class)` checks whether an object is an instance of a class or an inherited child of that class.
+
+This example checks both direct and inherited class relationships:
+
+```python
+print(isinstance(wizard1, User))
+print(isinstance(archer1, User))
+print(isinstance(wizard1, Wizard))
+print(isinstance(archer1, Archer))
+```
+
+The result is:
+
+```text
+True
+True
+True
+True
+```
+
+`isinstance()` is more useful in normal application code than checking exact types with `type()`. It also recognizes an instance's inherited parent class.
 
 ## Real Use Case: Employee Management
 
@@ -353,8 +399,12 @@ Here, a `Car` has an `Engine`, so composition is more natural than making `Engin
 - `Wizard(User)` makes `Wizard` inherit from `User`.
 - `Archer(User)` makes `Archer` inherit from `User`.
 - Both subclasses inherit `sign_in()`.
+- The parent `User` constructor initializes the shared `email` attribute.
+- Child constructors use `User.__init__()` or `super()` to initialize shared parent data.
 - Each subclass can define a specialized `attack()` method.
 - Method overriding replaces an inherited method with a subclass implementation.
 - `isinstance()` identifies a class and its inheritance relationship.
+- `type()` identifies the exact runtime class, while `dir()` inspects available names.
+- Introspection helps inspect objects while the program is running.
 - `super()` calls the parent class constructor or method.
 - Real use cases include employee types, vehicles, game characters, and account types.
